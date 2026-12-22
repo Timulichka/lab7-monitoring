@@ -1,0 +1,32 @@
+{
+  "uid": "lab7-node",
+  "title": "Lab 7 - Node Exporter",
+  "timezone": "browser",
+  "refresh": "15s",
+  "time": {"from": "now-15m", "to": "now"},
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Використання процесора, %",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "custom": {"fillOpacity": 15}}, "overrides": []},
+      "targets": [{"refId": "A", "legendFormat": "CPU", "expr": "100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)"}]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Використання пам'яті, %",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 9},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100, "custom": {"fillOpacity": 15}}, "overrides": []},
+      "targets": [{"refId": "A", "legendFormat": "Memory", "expr": "(1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100"}]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Використання диска, %",
+      "gridPos": {"x": 0, "y": 9, "w": 24, "h": 10},
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}, "overrides": []},
+      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["lastNotNull"]}},
+      "targets": [{"refId": "A", "legendFormat": "{{mountpoint}} ({{fstype}})", "expr": "100 - (node_filesystem_avail_bytes / node_filesystem_size_bytes * 100)"}]
+    }
+  ]
+}

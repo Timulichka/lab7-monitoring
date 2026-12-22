@@ -1,0 +1,9 @@
+# Локальне доповнення до стеків (файли методички не змінено): перегляд Grafana без входу,
+# щоб пароль не з'являвся на знімках екрана. Лише для навчального стенду на localhost.
+# Запуск: docker compose -f docker-compose.yml -f ../docker-compose.local.yml up -d
+services:
+  grafana:
+    environment:
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Editor
+      - GF_USERS_DEFAULT_THEME=dark

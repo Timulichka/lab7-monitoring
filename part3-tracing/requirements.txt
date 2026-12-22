@@ -1,0 +1,4 @@
+# opentelemetry-exporter-jaeger припинено на версії 1.21.0, тому SDK закріплено на тій самій версії
+opentelemetry-sdk==1.21.0
+opentelemetry-exporter-jaeger-thrift==1.21.0
+setuptools<81

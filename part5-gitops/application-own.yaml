@@ -1,0 +1,21 @@
+# Той самий застосунок з власного репозиторію: зміна маніфесту в Git автоматично потрапляє в кластер
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-own
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Timulichka/lab7-monitoring.git
+    targetRevision: main
+    path: part5-gitops/guestbook
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: guestbook-own
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
